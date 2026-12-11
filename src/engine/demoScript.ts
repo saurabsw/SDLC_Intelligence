@@ -1,0 +1,145 @@
+import { DemoChapter } from '../types/sdlc';
+
+export const DEMO_CHAPTERS: DemoChapter[] = [
+  {
+    id: 'ch-1',
+    stepNumber: 1,
+    title: 'TelcoNova Context & Dollar ROI',
+    subtitle: '5G BSS/OSS Engineering Investment vs. Return',
+    spotlightBadge: 'Executive ROI · Realistic Telco Baseline',
+    targetView: 'overview',
+    targetRole: 'cto',
+    targetScopeId: 'org-1',
+    highlightKey: 'exec-roi',
+    narrative:
+      'Across TelcoNova Communications (5G eSIM, Converged Billing, and Enterprise Fiber), leadership sees exact annual investment in AI tools and CI/CD versus gross and net dollar return.',
+    voiceOverSentences: [
+      'Welcome to PulseFlow for TelcoNova Communications, powering five-G eSIM, converged billing, and enterprise fiber.',
+      'Here at the top, executives see the financial picture right away: annual investment in AI coding tools and automation compared against capacity unlocked and defect savings.',
+      'The return shows steady value today with clear upside ahead.',
+    ],
+  },
+  {
+    id: 'ch-2',
+    stepNumber: 2,
+    title: '34 Industry Tool-Mapped Signals',
+    subtitle: 'SonarQube, Snyk, Zephyr, Datadog, PagerDuty & Kubecost',
+    spotlightBadge: 'Minute Diagnostics · 34 Tool-Mapped KPIs',
+    targetView: 'overview',
+    targetRole: 'cto',
+    targetScopeId: 'org-1',
+    highlightKey: 'granular',
+    narrative:
+      'High-level scores are backed by 34 industry-standard metrics mapped directly to Jira, GitHub, SonarQube, Snyk, Zephyr, Datadog, PagerDuty, ServiceNow, and Kubecost.',
+    voiceOverSentences: [
+      'High-level scores never tell the whole story on their own.',
+      'In this diagnostic grid, we map thirty-four industry metrics directly to their source tools, including SonarQube quality gates, Snyk security vulnerabilities, Zephyr test pass rates, PagerDuty acknowledgement times, and Kubecost cloud spend.',
+      'Leaders can see right away which signals are healthy and where bottlenecks live.',
+    ],
+  },
+  {
+    id: 'ch-3',
+    stepNumber: 3,
+    title: 'Project Perspective: Converged Billing',
+    subtitle: 'Diagnosing why a core Telco project lags behind',
+    spotlightBadge: 'Project Lens · Converged Billing & Charging',
+    targetView: 'hierarchy',
+    targetRole: 'manager',
+    targetScopeId: 'proj-portal',
+    highlightKey: 'hierarchy-table',
+    narrative:
+      'From a Project Manager lens, Converged Billing & Charging trails newer cloud-native squads like 5G eSIM—showing longer lead times, manual change waits, and higher failure rates.',
+    voiceOverSentences: [
+      'Now let us step into a project manager view inside Converged Billing and Charging.',
+      'Unlike our newer five-G eSIM squad, this core billing project carries larger pull requests, slower QA cycles, and manual ServiceNow approvals.',
+      'From here, managers can drill straight down to any squad lead or engineer.',
+    ],
+  },
+  {
+    id: 'ch-4',
+    stepNumber: 4,
+    title: 'Engineer Switcher & Live Work Activity',
+    subtitle: 'Inspecting what each engineer actually works on',
+    spotlightBadge: 'Engineer Lens · Jira, SNOW, Monitoring & Copilot',
+    targetView: 'hierarchy',
+    targetRole: 'engineer',
+    targetScopeId: 'eng-1',
+    highlightKey: 'hierarchy-table',
+    narrative:
+      'Switch between any of the 77 engineers to inspect their real workload—whether Jira features and Copilot sessions for Delivery, or ServiceNow incidents and monitoring alerts for SRE.',
+    voiceOverSentences: [
+      'You can switch directly between any of our seventy-seven engineers from the top bar or right inside this card.',
+      'It shows the real work happening every day across Jira stories, ServiceNow tickets, monitoring alerts, and AI Copilot sessions, designed purely for coaching and removing friction.',
+    ],
+  },
+  {
+    id: 'ch-5',
+    stepNumber: 5,
+    title: 'Unit-Specific Workbenches',
+    subtitle: 'Agile/DORA vs. QA Defects vs. Ops P1 & Escalations',
+    spotlightBadge: 'Unit Lens · Tailored KPIs per Unit',
+    targetView: 'units',
+    targetRole: 'unit_head',
+    targetScopeId: 'unit-ops',
+    highlightKey: 'waterfall',
+    narrative:
+      'Every unit gets its own dedicated workbench: Delivery tracks Agile & DORA, Testing tracks QA Defects Raised vs. Production Opened, and Operations tracks Ticket Volume, P1s, Escalations & Monitoring Alerts.',
+    voiceOverSentences: [
+      'Next, each unit gets a completely tailored workbench built around its real tools.',
+      'Delivery Engineering tracks Agile sprint velocity and DORA flow, while Testing tracks defects raised in QA versus defects opened in production.',
+      'Here inside Operations, leaders track total ServiceNow tickets, P1 critical incidents, L2 and L3 escalations, SLA adherence, and monitoring alerts across Datadog and Prometheus.',
+    ],
+  },
+  {
+    id: 'ch-6',
+    stepNumber: 6,
+    title: 'Raw Base Systems (Jira, SNOW & Monitoring)',
+    subtitle: 'Auditability across thousands of raw records',
+    spotlightBadge: 'Raw Systems · Jira ↔ SNOW ↔ Monitoring ↔ Git',
+    targetView: 'flow',
+    targetRole: 'lead',
+    targetScopeId: 'org-1',
+    highlightKey: 'flow-explorer',
+    openSampleTicket: true,
+    narrative:
+      'Explore live records across Jira, ServiceNow, Datadog/Prometheus monitoring alerts, Git pull requests, CI runs, and Copilot IDE logs—plus raw JSON API payloads.',
+    voiceOverSentences: [
+      'Every number on the dashboard traces directly back to raw source systems.',
+      'Here you can browse records across Jira, ServiceNow, monitoring alerts, pull requests, and Copilot IDE logs, or open the Raw JSON tab to inspect the exact API payloads.',
+    ],
+  },
+  {
+    id: 'ch-7',
+    stepNumber: 7,
+    title: 'Next Phase: Improvement Advisor',
+    subtitle: 'Prioritized playbooks to fix bottlenecks',
+    spotlightBadge: 'Actionable Playbooks · Converged Billing Plan',
+    targetView: 'advisor',
+    targetRole: 'manager',
+    targetScopeId: 'proj-portal',
+    highlightKey: 'advisor-cards',
+    narrative:
+      'The Improvement Advisor turns minute bottlenecks in Converged Billing into prioritized action playbooks—with concrete steps and projected annual dollar savings.',
+    voiceOverSentences: [
+      'Measurement only matters if it leads to action.',
+      'Our Improvement Advisor spots the top bottlenecks inside Converged Billing, like flaky tests, oversized pull requests, and manual change gates, and gives teams concrete playbooks with estimated dollar savings.',
+    ],
+  },
+  {
+    id: 'ch-8',
+    stepNumber: 8,
+    title: 'What-If ROI & Production Path',
+    subtitle: 'Forecasting investments & live API integration',
+    spotlightBadge: 'What-If Simulator · Live API Ready',
+    targetView: 'roi',
+    targetRole: 'cto',
+    targetScopeId: 'org-1',
+    highlightKey: 'roi-controls',
+    narrative:
+      'Model future AI and pipeline automation investments live before committing budget—and connect directly to enterprise Jira, ServiceNow, Datadog, and Git webhooks across every team.',
+    voiceOverSentences: [
+      'Finally, the What-If Simulator lets leaders model target investments in AI coding, automated testing, and zero-touch pipelines before committing budget.',
+      'Thanks for watching. Feel free to switch any project, unit, or engineer live.',
+    ],
+  },
+];
