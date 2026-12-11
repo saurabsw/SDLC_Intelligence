@@ -7,6 +7,7 @@ import {
   Layers,
   Lightbulb,
   Play,
+  PlugZap,
   RotateCcw,
   Sparkles,
   Square,
@@ -29,6 +30,7 @@ interface SidebarRailProps {
   onReset: () => void;
   ticketCount: number;
   totalDatasetRecords: number;
+  liveConnected: boolean;
 }
 
 const NAV_ITEMS: Array<{ id: ViewId; label: string; icon: React.ReactNode; badge?: string }> = [
@@ -36,6 +38,7 @@ const NAV_ITEMS: Array<{ id: ViewId; label: string; icon: React.ReactNode; badge
   { id: 'hierarchy', label: '7-Level & Projects', icon: <Layers size={16} />, badge: '7 Tiers' },
   { id: 'units', label: 'Unit Workbenches', icon: <Building2 size={16} />, badge: '4 Units' },
   { id: 'flow', label: 'Raw Systems (Jira/SNOW)', icon: <GitBranch size={16} /> },
+  { id: 'live', label: 'Live Jira & Git (V2)', icon: <PlugZap size={16} /> },
   { id: 'advisor', label: 'KPI Coach & Actions', icon: <Lightbulb size={16} />, badge: 'Next' },
   { id: 'roi', label: 'AI ROI & Simulator', icon: <TrendingUp size={16} /> },
   { id: 'architecture', label: 'System Architecture', icon: <Workflow size={16} /> },
@@ -54,6 +57,7 @@ export const SidebarRail: React.FC<SidebarRailProps> = ({
   onReset,
   ticketCount,
   totalDatasetRecords,
+  liveConnected,
 }) => {
   return (
     <aside className="rail">
@@ -97,6 +101,16 @@ export const SidebarRail: React.FC<SidebarRailProps> = ({
             </span>
             {item.id === 'flow' ? (
               <span className="nav-pill">{ticketCount.toLocaleString()}</span>
+            ) : item.id === 'live' ? (
+              <span
+                className="nav-pill"
+                style={{
+                  background: liveConnected ? 'rgba(34, 197, 94, 0.25)' : undefined,
+                  color: liveConnected ? '#86efac' : undefined,
+                }}
+              >
+                {liveConnected ? 'LIVE' : 'V2'}
+              </span>
             ) : item.badge ? (
               <span className="nav-pill">{item.badge}</span>
             ) : null}

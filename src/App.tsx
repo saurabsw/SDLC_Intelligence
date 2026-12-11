@@ -1,15 +1,28 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { DemoOverlay } from './components/DemoOverlay';
 import { ScopeBreadcrumb } from './components/ScopeBreadcrumb';
 import { SidebarRail } from './components/SidebarRail';
 import { appendNextSprint, createInitialDataset } from './data/seedGenerator';
 import { DEMO_CHAPTERS } from './engine/demoScript';
+import {
+  CloudStatus,
+  fetchCloudStatus,
+  fetchCloudSync,
+  fetchLiveHealth,
+  fetchLiveRepos,
+  fetchLiveSync,
+  LiveHealth,
+  LiveRepoSummary,
+  LiveSyncPayload,
+  mergeLiveSyncIntoDataset,
+} from './engine/liveConnector';
 import { computeMetricsForScope } from './engine/rollupEngine';
 import { PersonaRole, SyntheticDataset, ViewId } from './types/sdlc';
 import { ArchitectureView } from './views/ArchitectureView';
 import { FlowPipelineView } from './views/FlowPipelineView';
 import { HierarchyView } from './views/HierarchyView';
 import { ImprovementAdvisorView } from './views/ImprovementAdvisorView';
+import { LiveConnectorsView } from './views/LiveConnectorsView';
 import { OverviewView } from './views/OverviewView';
 import { RoiSimulatorView } from './views/RoiSimulatorView';
 import { UnitsView } from './views/UnitsView';
@@ -23,7 +36,7 @@ const DEFAULT_SCOPE_FOR_ROLE: Record<PersonaRole, string> = {
 };
 
 export const App: React.FC = () => {
-  const [dataset, setDataset] = useState<SyntheticDataset>(() => createInitialDataset(12));
+  const [baseDataset, setBaseDataset] = useState<SyntheticDataset>(() => createInitialDataset(12));
   const [activeView, setActiveView] = useState<ViewId>('overview');
   const [role, setRole] = useState<PersonaRole>('cto');
   const [scopeId, setScopeId] = useState<string>('org-1');
@@ -31,10 +44,54 @@ export const App: React.FC = () => {
   const [autoRun, setAutoRun] = useState<boolean>(false);
   const [demoIndex, setDemoIndex] = useState<number | null>(null);
 
+  const [liveConnected, setLiveConnected] = useState<boolean>(false);
+  const [liveHealth, setLiveHealth] = useState<LiveHealth | null>(null);
+  const [liveSync, setLiveSync] = useState<LiveSyncPayload | null>(null);
+  const [cloudStatus, setCloudStatus] = useState<CloudStatus | null>(null);
+  const [cloudSync, setCloudSync] = useState<LiveSyncPayload | null>(null);
+  const [liveRepos, setLiveRepos] = useState<LiveRepoSummary[]>([]);
+
+  const refreshLiveBackend = useCallback(async () => {
+    try {
+      const [h, s, r, cs] = await Promise.all([
+        fetchLiveHealth(),
+        fetchLiveSync(),
+        fetchLiveRepos(),
+        fetchCloudStatus(),
+      ]);
+      setLiveHealth(h);
+      setLiveSync(s);
+      setLiveRepos(r.repos);
+      setCloudStatus(cs);
+      if (cs.jira.connected || cs.github.connected) {
+        const cSync = await fetchCloudSync();
+        setCloudSync(cSync);
+      } else {
+        setCloudSync(null);
+      }
+      setLiveConnected(true);
+    } catch {
+      setLiveConnected(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    refreshLiveBackend();
+    const tid = window.setInterval(refreshLiveBackend, 10000);
+    return () => window.clearInterval(tid);
+  }, [refreshLiveBackend]);
+
+  const dataset = useMemo(() => {
+    let d = baseDataset;
+    if (liveConnected && liveSync) d = mergeLiveSyncIntoDataset(d, liveSync);
+    if (liveConnected && cloudSync) d = mergeLiveSyncIntoDataset(d, cloudSync);
+    return d;
+  }, [baseDataset, liveConnected, liveSync, cloudSync]);
+
   useEffect(() => {
     if (!autoRun) return;
     const id = window.setInterval(() => {
-      setDataset((prev) => (prev.currentSprint >= 24 ? prev : appendNextSprint(prev)));
+      setBaseDataset((prev) => (prev.currentSprint >= 24 ? prev : appendNextSprint(prev)));
     }, 1800);
     return () => window.clearInterval(id);
   }, [autoRun]);
@@ -74,7 +131,7 @@ export const App: React.FC = () => {
       window.speechSynthesis.cancel();
     }
     setAutoRun(false);
-    setDataset(createInitialDataset(12));
+    setBaseDataset(createInitialDataset(12));
     setRole('cto');
     setScopeId('org-1');
     setSprintRange('last3');
@@ -106,11 +163,12 @@ export const App: React.FC = () => {
         currentSprint={dataset.currentSprint}
         autoRun={autoRun}
         onToggleAutoRun={() => setAutoRun((v) => !v)}
-        onRunNextSprint={() => setDataset((prev) => appendNextSprint(prev))}
+        onRunNextSprint={() => setBaseDataset((prev) => appendNextSprint(prev))}
         onStartDemo={() => applyDemoChapter(0)}
         onReset={handleReset}
         ticketCount={metrics.ticketCount}
         totalDatasetRecords={totalDatasetRecords}
+        liveConnected={liveConnected}
       />
 
       <div className="main-area">
@@ -163,6 +221,19 @@ export const App: React.FC = () => {
               sprintWindow={sprintWindow}
               highlightKey={highlightKey}
               autoOpenSampleTicket={Boolean(activeDemoChapter?.openSampleTicket)}
+            />
+          )}
+
+          {activeView === 'live' && (
+            <LiveConnectorsView
+              nodes={dataset.nodes}
+              connected={liveConnected}
+              health={liveHealth}
+              syncPayload={liveSync}
+              cloudStatus={cloudStatus}
+              cloudSync={cloudSync}
+              repos={liveRepos}
+              onRefreshSync={refreshLiveBackend}
             />
           )}
 

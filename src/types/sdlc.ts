@@ -21,6 +21,7 @@ export type ViewId =
   | 'hierarchy'
   | 'units'
   | 'flow'
+  | 'live'
   | 'advisor'
   | 'roi'
   | 'architecture';
@@ -241,12 +242,12 @@ export interface CopilotActivity {
   unitType: UnitType;
   sprint: number;
   activityType:
-    | 'Feature Scaffolding'
-    | 'Bug Root-Cause & Fix'
-    | 'Unit / E2E Test Gen'
-    | 'PR Review & Refactor'
-    | 'CI/CD YAML & IaC'
-    | 'Runbook & Alert Triage';
+  | 'Feature Scaffolding'
+  | 'Bug Root-Cause & Fix'
+  | 'Unit / E2E Test Gen'
+  | 'PR Review & Refactor'
+  | 'CI/CD YAML & IaC'
+  | 'Runbook & Alert Triage';
   tool: AiToolKind;
   language: 'TypeScript' | 'Python' | 'Java' | 'Go' | 'Terraform';
   suggestionsShown: number;
@@ -387,10 +388,10 @@ export interface KpiImprovementAction {
   id: string;
   priority: 'P1 · High Impact' | 'P2 · Medium' | 'P3 · Quick Win';
   category:
-    | 'Delivery & PR Flow'
-    | 'QA & Test Stability'
-    | 'AI Quality Guardrail'
-    | 'CI/CD & SNOW Governance';
+  | 'Delivery & PR Flow'
+  | 'QA & Test Stability'
+  | 'AI Quality Guardrail'
+  | 'CI/CD & SNOW Governance';
   title: string;
   ownerUnit: string;
   triggerMetricLabel: string;
